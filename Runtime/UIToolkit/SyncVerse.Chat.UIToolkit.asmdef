@@ -1,0 +1,17 @@
+{
+    "name": "SyncVerse.Chat.UIToolkit",
+    "rootNamespace": "SyncVerse.Chat.UI",
+    "references": [
+        "SyncVerse",
+        "SyncVerse.Chat"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

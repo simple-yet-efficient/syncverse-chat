@@ -1,0 +1,35 @@
+{
+  "name": "com.syncverse.chat",
+  "version": "0.1.0",
+  "displayName": "SyncVerse Chat",
+  "description": "Text chat for SyncVerse rooms: room lines, channels, whispers, history for late joiners, typing indicators, a moderation hook with an English/Arabic profanity filter, and rate limits. Drop-in uGUI and UI Toolkit panels. Client-only: works with any SyncVerse server.",
+  "unity": "2021.3",
+  "documentationUrl": "https://github.com/simple-yet-efficient/syncverse-chat#readme",
+  "changelogUrl": "https://github.com/simple-yet-efficient/syncverse-chat/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/simple-yet-efficient/syncverse-chat/blob/main/LICENSE.md",
+  "dependencies": {
+    "com.syncverse.unity": "0.2.0",
+    "com.unity.ugui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0"
+  },
+  "keywords": [
+    "chat",
+    "text chat",
+    "multiplayer",
+    "profanity filter",
+    "moderation",
+    "webgl",
+    "syncverse"
+  ],
+  "author": {
+    "name": "SyncVerse",
+    "url": "https://github.com/simple-yet-efficient"
+  },
+  "samples": [
+    {
+      "displayName": "Chat Demo",
+      "description": "One component that connects, joins the room \"chat-demo\" and shows the chat (uGUI or UI Toolkit).",
+      "path": "Samples~/ChatDemo"
+    }
+  ]
+}

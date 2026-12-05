@@ -1,0 +1,27 @@
+# SyncVerse Chat (com.syncverse.chat)
+
+> Unity package: text chat for SyncVerse multiplayer rooms. Room lines, channels, whispers, late-joiner history,
+> typing indicators, profanity filter (English + Arabic, leetspeak, Arabizi), rate limits, uGUI and UI Toolkit panels.
+> Client-only; built on com.syncverse.unity (protocol 2) RPCs. Unity 2021.3+. MIT.
+
+## Install
+- Packages/manifest.json: "com.syncverse.unity": "https://github.com/simple-yet-efficient/syncverse-unity.git#v0.2.0" and "com.syncverse.chat": "https://github.com/simple-yet-efficient/syncverse-chat.git"
+
+## API (namespace SyncVerse.Chat)
+- SyncVerseChat (MonoBehaviour, needs a scene SyncVerseView on the same GameObject; adds one with id 65000 if missing). SyncVerseChat.Instance.
+- Send(text, channel = null) -> ChatSendResult; Whisper(Player, text); NotifyInput(currentText, channel) for typing; AddSystem(text).
+- Lines (IReadOnlyList<ChatMessage>), events OnLine, OnLinesReset, OnTypingChanged(Player, bool), OnSendRejected(ChatSendResult, reason).
+- Channels: SetRoomChannels(...) (master), JoinChannel, LeaveChannel, MyChannels, PlayersInChannel. Props: svchat.channels (room), svchat.ch (player), svchat.muted (room).
+- Moderation: Filters (List<IChatFilter>), Profanity (ProfanityFilter: AddWords, AddAnywhere, AddArabizi, AddAllowed, MaskText, IsBlockedName), MuteForEveryone(Player, bool) (master), SetLocalMute.
+- ChatInput.Submit(chat, input, channel) handles /w /c /join /leave /mute /unmute /help.
+- UI: SyncVerse.Chat.UI.ChatPanelUGUI, SyncVerse.Chat.UI.ChatPanelToolkit (needs UIDocument).
+
+## Wire (RPCs on the chat view)
+- SvChatMsg(byte[]): u8 version=1, u8 kind (0 room, 1 channel, 2 whisper), u32 seq, u32 sentAtMs, str channel, str text. Strings u16 len + UTF-8, little-endian.
+- SvChatTyping(bool typing, string channel)
+- SvChatH0..SvChatH7(byte[] page) LastBufferedRPC from the master: u8 version, u32 firstIndex, u8 count, count x (u16 senderId, str name, u8 kind, u32 seq, u32 sentAtMs, str channel, str text)
+
+## Docs
+- README.md: install, usage, status table
+- docs/design.md: decisions, byte layout, history scheme, filter port, server proposal
+- CONTRACT.md of syncverse-unity: the underlying protocol
