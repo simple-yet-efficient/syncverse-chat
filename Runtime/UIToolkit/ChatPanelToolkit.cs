@@ -149,6 +149,12 @@ namespace SyncVerse.Chat.UI {
             s.paddingLeft = s.paddingRight = s.paddingTop = s.paddingBottom = 8;
             s.borderTopLeftRadius = s.borderTopRightRadius = s.borderBottomLeftRadius = s.borderBottomRightRadius = 6;
             s.flexDirection = FlexDirection.Column;
+            // Without a theme (e.g. the PanelSettings created in OnEnable) nothing provides a font, and text does not
+            // render in a player. Give the panel Unity's built-in font; it is inherited by every child.
+            if (document != null && document.panelSettings != null && document.panelSettings.themeStyleSheet == null) {
+                var font = DefaultFont ();
+                if (font != null) s.unityFontDefinition = FontDefinition.FromFont (font);
+            }
 
             list = new ScrollView (ScrollViewMode.Vertical);
             list.AddToClassList ("svchat-list");
@@ -188,6 +194,14 @@ namespace SyncVerse.Chat.UI {
             panel.Add (input);
 
             root.Add (panel);
+        }
+
+        static Font DefaultFont () {
+#if UNITY_2022_2_OR_NEWER
+            return Resources.GetBuiltinResource<Font> ("LegacyRuntime.ttf");
+#else
+            return Resources.GetBuiltinResource<Font> ("Arial.ttf");
+#endif
         }
     }
 }
