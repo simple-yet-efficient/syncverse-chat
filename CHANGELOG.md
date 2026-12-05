@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.1.0 (draft)
+## 0.1.0 (unreleased draft)
+
+Compiles against com.syncverse.unity 0.2.0 on Unity 6000.3.30f1 and 2021.3.41f1 and passes its 93 EditMode tests
+outside the editor (re-checked 2026-12-05). Not yet run in the editor; see docs/MOHAMMED-CHECKLIST.md.
+
+- `ChatPanelToolkit`: when the UIDocument has no theme (the PanelSettings it creates itself), the panel now sets
+  Unity's built-in font, so text renders in player builds.
 
 - `SyncVerseChat`: room lines, channels (room/player props), whispers, typing indicators, local and master mutes, rate
   limits on send and receive, history for late joiners (master-published pages, 8 buffered-log entries at most).

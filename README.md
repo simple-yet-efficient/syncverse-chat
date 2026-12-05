@@ -81,6 +81,16 @@ Things to know:
 
 ## Status
 
+| | |
+|---|---|
+| Implemented | yes: room/channel/whisper lines, history, typing, filters, mutes, rate limits, uGUI and UI Toolkit panels, editor menu, sample |
+| Compiles | yes: Unity 6000.3.30f1 and 2021.3.41f1, WebGL / Standalone players and the editor (licence-free check, below) |
+| Tested (local server) | logic only: 93 EditMode tests outside the editor. No chat line has gone through a server yet |
+| Tested (hosted) | no |
+| Needs PC | yes: two players in the editor + a build, WebGL in two tabs. See [docs/MOHAMMED-CHECKLIST.md](docs/MOHAMMED-CHECKLIST.md) |
+
+Per part:
+
 | Part | Implemented | Compiles (2021.3 + 6000.3, WebGL/Standalone/Editor) | Tested | Needs the editor |
 |---|---|---|---|---|
 | `ChatCodec` (messages, history pages) | yes | yes | 9 tests, incl. pinned bytes | no |
@@ -96,7 +106,7 @@ Things to know:
 | WebGL build | n/a | yes (UNITY_WEBGL defines) | no | yes |
 
 "Tested" means the EditMode tests in `Tests/Editor`, run headless by `Tools~/compile-check.sh` (below). Run them in
-the Test Runner too.
+the Test Runner too. Last run 2026-12-05: 93 passed on the 6000.3 image; the 2021.3 image compiles only (no NUnit).
 
 ## Develop
 

@@ -25,3 +25,6 @@
 - README.md: install, usage, status table
 - docs/design.md: decisions, byte layout, history scheme, filter port, server proposal
 - CONTRACT.md of syncverse-unity: the underlying protocol
+
+## Status
+- Status (0.1.0 draft, 2026-12-05): compiles on Unity 6000.3 and 2021.3; logic tests pass outside the editor; not yet run in the editor or against a server. Editor test steps: docs/MOHAMMED-CHECKLIST.md.
