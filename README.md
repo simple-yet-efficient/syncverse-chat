@@ -127,6 +127,16 @@ Conventions follow syncverse-unity: namespace `SyncVerse.Chat`, a space before c
 C# 9 without `record`/`init`. Keep the logic in `Runtime/Core` and `Runtime/Moderation` free of engine calls so the
 tests run outside Unity.
 
+## Docs and help
+
+- [Text chat](https://syncverse.online/docs/chat)
+- [Voice: Simple vs Pro](https://syncverse.online/docs/voice)
+- [Unity SDK guide](https://syncverse.online/docs/sdk-unity)
+- [Choose your SDK](https://syncverse.online/docs/choose-sdk): every engine SDK side by side, with its status
+- [Troubleshooting and FAQ](https://syncverse.online/docs/troubleshooting): connection refusals, tickets, CORS and allowed origins, WebGL frames, microphone permissions, iOS and Android
+- [Report a bug](https://syncverse.online/docs/report-a-bug): where issues go and what to include
+- Product page: [ChatVerse](https://sendverse.online)
+
 ## Licence
 
 MIT. See [LICENSE.md](LICENSE.md).
