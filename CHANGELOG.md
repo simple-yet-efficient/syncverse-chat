@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased: new domains
+
+- Docs link to https://syncverse.online (was syncverse.aqaddoura.com, which now 301s there). The package itself has no
+  baked URL: the server comes from the SyncVerse Unity SDK's settings.
+
 ## 0.1.0 (unreleased draft)
 
 Compiles against com.syncverse.unity 0.2.0 on Unity 6000.3.30f1 and 2021.3.41f1 and passes its 93 EditMode tests
