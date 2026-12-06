@@ -2,7 +2,7 @@
 
 Who: Ahmed makes the repo public and publishes the draft release, which creates tag `v0.1.0`. Mohammed runs the editor checks, uploads to the Asset Store and submits it to OpenUPM.
 
-The release artifacts are on the **draft** GitHub release `v0.1.0` (Releases page, visible to org members). A draft creates no tag until it is published.
+The release artifacts are on the **draft** GitHub release `v0.1.0` (Releases page, visible to org members). A draft creates no tag until it is published; its target is pinned to the commit the artifacts were built from (not `main`), so publishing it tags exactly that commit. Check the target before publishing: `gh api repos/simple-yet-efficient/syncverse-chat/releases --jq '.[] | select(.tag_name=="v0.1.0") | .target_commitish'`.
 
 | Store | Artifact | Built by |
 |---|---|---|
@@ -13,7 +13,7 @@ The release artifacts are on the **draft** GitHub release `v0.1.0` (Releases pag
 The `.unitypackage` holds:
 
 - `Packages/com.syncverse.chat/` (this package, embedded);
-- `Packages/com.syncverse.unity/` (the SyncVerse SDK 0.2.1, bundled: it is not on Unity's registry, so a dependency alone would not resolve for Asset Store buyers; an embedded package also satisfies this package's `"com.syncverse.unity": "0.2.0"` dependency);
+- `Packages/com.syncverse.unity/` (the SyncVerse SDK 0.3.0, tag `v0.3.0`, the same SDK the SyncVerse and Voice packages ship, bundled: it is not on Unity's registry, so a dependency alone would not resolve for Asset Store buyers; an embedded package also satisfies this package's `"com.syncverse.unity": "0.2.0"` dependency);
 - `Assets/Samples/SyncVerse Chat/0.1.0/Chat Demo/`: the `Samples~` sample, copied where Package Manager's "Import" button would put it, because the Asset Store uploader and importer skip folders ending in `~`.
 
 `LISTING.md`, `PUBLISHING.md`, `CLAUDE.md`, `docs/MOHAMMED-CHECKLIST.md` and `Tools~/` are left out of both the `.unitypackage` and the OpenUPM tarball (`.npmignore`).
@@ -44,11 +44,15 @@ The `.unitypackage` holds:
 git clone git@github.com:simple-yet-efficient/release-automation.git
 mkdir -p host/Packages
 git -C syncverse-chat archive HEAD | tar -x -C host/Packages --one-top-level=com.syncverse.chat
-git -C syncverse-unity archive v0.2.1 | tar -x -C host/Packages --one-top-level=com.syncverse.unity
+git -C syncverse-unity archive v0.3.0 | tar -x -C host/Packages --one-top-level=com.syncverse.unity
 python3 release-automation/tools/make-unitypackage.py --root host --include Packages/com.syncverse.chat \
   --include Packages/com.syncverse.unity --samples --exclude '*/PUBLISHING.md' --exclude '*/LISTING.md' \
   --exclude '*/docs/MOHAMMED-CHECKLIST.md' --name SyncVerse-Chat --out dist/SyncVerse-Chat-0.1.0.unitypackage
+python3 release-automation/tools/make-unitypackage.py --root host --include Packages/com.syncverse.chat \
+  --include Packages/com.syncverse.unity --samples --exclude '*/PUBLISHING.md' --exclude '*/LISTING.md' \
+  --exclude '*/docs/MOHAMMED-CHECKLIST.md' --name SyncVerse-Chat --list > dist/SyncVerse-Chat-0.1.0.contents.tsv
 (cd syncverse-chat && npm pack --pack-destination ../dist)
+(cd dist && sha256sum SyncVerse-Chat-0.1.0.contents.tsv SyncVerse-Chat-0.1.0.unitypackage com.syncverse.chat-0.1.0.tgz > SHA256SUMS)
 ```
 
-Verification done for 0.1.0 (no Unity licence on our side): structure check of the package (every entry has a `.meta` with a matching GUID, no duplicate GUIDs or paths, bytes identical to git), then `Tools~/compile-check.sh` run inside `unityci/editor:ubuntu-6000.3.30f1-webgl-4` against the files unpacked from the `.unitypackage` alone (package, bundled SDK and the sample under `Assets/Samples`), which compiles every assembly for WebGL, Standalone and the editor and runs the EditMode tests. A real editor import is step 1 of Mohammed's checklist.
+Verification done for 0.1.0 (rebuilt 2026-12-06 with the SDK at `v0.3.0`, from the merge commit of the PR that added this line; no Unity licence on our side): structure check of the package (every entry has a `.meta` with a matching GUID, no duplicate GUIDs or paths, bytes identical to git), then `Tools~/compile-check.sh` run inside `unityci/editor:ubuntu-6000.3.30f1-webgl-4` against the files unpacked from the `.unitypackage` alone (package, bundled SDK and the sample under `Assets/Samples`), which compiles every assembly for WebGL, Standalone and the editor and runs the EditMode tests. A real editor import is step 1 of Mohammed's checklist.

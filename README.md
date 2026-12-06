@@ -17,7 +17,7 @@ Unity 2021.3 or newer. Add both packages to `Packages/manifest.json` (UPM cannot
 packages, so the SDK line is needed even though this package declares it):
 
 ```json
-"com.syncverse.unity": "https://github.com/simple-yet-efficient/syncverse-unity.git#v0.2.0",
+"com.syncverse.unity": "https://github.com/simple-yet-efficient/syncverse-unity.git#v0.3.0",
 "com.syncverse.chat": "https://github.com/simple-yet-efficient/syncverse-chat.git"
 ```
 

@@ -20,7 +20,7 @@ place):
 
 ```bash
 mkdir syncverse-test && cd syncverse-test
-git clone git@github.com:simple-yet-efficient/syncverse-unity.git && (cd syncverse-unity && git checkout v0.2.0)
+git clone git@github.com:simple-yet-efficient/syncverse-unity.git && (cd syncverse-unity && git checkout v0.3.0)
 git clone git@github.com:simple-yet-efficient/syncverse-chat.git
 ```
 
