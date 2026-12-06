@@ -9,7 +9,7 @@ list is what's left, in order. It should take one sitting (about 1.5 hours).
 - Unity Hub with **Unity 6000.3.30f1** (the version Hot Potato uses), modules: WebGL Build Support and Windows Build
   Support (IL2CPP). Optional second pass: **2021.3 LTS** (the oldest version the package claims).
 - Git on PATH.
-- A SyncVerse Cloud App ID: sign in at https://syncverse.aqaddoura.com/login?plan=free, create a project, copy its
+- A SyncVerse Cloud App ID: sign in at https://syncverse.online/login?plan=free, create a project, copy its
   App ID. (Or run a local server: `git clone git@github.com:simple-yet-efficient/syncverse-server.git`,
   `npm install && npm run build && PORT=9000 npm start`.)
 

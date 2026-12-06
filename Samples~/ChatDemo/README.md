@@ -6,7 +6,7 @@ One script builds the whole demo, so the scene is empty apart from it.
 
 1. New empty scene. Keep the Main Camera; nothing else is needed.
 2. Add an empty GameObject "Demo" with `ChatDemoBootstrap`.
-3. Fill in either `AppId` (SyncVerse Cloud; free test plan at https://syncverse.aqaddoura.com/login?plan=free) or
+3. Fill in either `AppId` (SyncVerse Cloud; free test plan at https://syncverse.online/login?plan=free) or
    `ServerUrl` (a self-hosted server, default `ws://localhost:9000`). Pick `Ui`: uGUI or UI Toolkit.
 4. Press Play in two editors (or the editor and a build).
 
