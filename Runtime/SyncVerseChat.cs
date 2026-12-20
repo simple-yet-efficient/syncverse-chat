@@ -316,9 +316,27 @@ namespace SyncVerse.Chat {
         }
 
         ChatSendResult Reject (ChatSendResult result, string reason) {
+            RejectedSends++;
+            LastRejection = result;
+            LastRejectionReason = reason;
+            LastRejectionAt = Now;
             OnSendRejected?.Invoke (result, reason);
             return result;
         }
+
+        // ---- editor diagnostics (read-only; Window > SyncVerse > Chat Diagnostics) ----------------
+
+        /// <summary>The send token bucket (lines left now, refill rate).</summary>
+        internal RateLimiter SendLimiter => sendLimiter;
+        /// <summary>The clock the limiters run on.</summary>
+        internal static double Clock => Now;
+        /// <summary>Sends refused since this component started, and the last one.</summary>
+        internal int RejectedSends { get; private set; }
+        internal ChatSendResult LastRejection { get; private set; }
+        internal string LastRejectionReason { get; private set; }
+        internal double LastRejectionAt { get; private set; } = double.NegativeInfinity;
+        /// <summary>Incoming lines dropped because their sender went over the receive rate limit.</summary>
+        internal int DroppedIncoming { get; private set; }
 
         string Clean (string text) {
             if (string.IsNullOrEmpty (text)) return string.Empty;
@@ -366,6 +384,7 @@ namespace SyncVerse.Chat {
             var sender = info.Sender;
             if (sender == null || sender.IsLocal || Room == null) return;
             if (!receiveLimiter.TryTake (sender.Id, Now)) {
+                DroppedIncoming++;
                 if (!warnedFlood) SyncVerseLog.Warning ($"Chat: dropping lines from {sender} (over the receive rate limit)");
                 warnedFlood = true;
                 return;

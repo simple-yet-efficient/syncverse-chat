@@ -47,12 +47,15 @@ namespace SyncVerse.Chat.Samples {
             else master.Connect ();
         }
 
+        // Another player can create the room between our lookup and our create; look again, but not forever.
+        int createAttempts;
+
         void FindOrCreate () {
             master.GetRoomByName (RoomName, found => {
                 if (found.Success && found.Room != null) { Enter (found.Room); return; }
                 master.CreateRoom (RoomName, new RoomOptions { MaxPlayers = 16 }, created => {
                     if (created.Success) Enter (created.Room);
-                    else if (created.Status == CreateRoomResponseStatus.DuplicatedNameError) FindOrCreate ();
+                    else if (created.Status == CreateRoomResponseStatus.DuplicatedNameError && ++createAttempts < 3) FindOrCreate ();
                     else Debug.LogError ("Chat demo: could not create the room: " + created.Status);
                 });
             });

@@ -28,6 +28,12 @@ namespace SyncVerse.Chat {
             return true;
         }
 
+        /// <summary>Tokens available at <paramref name="now"/>, without changing the bucket (for diagnostics).</summary>
+        internal double Peek (double now) {
+            if (double.IsNaN (last)) return tokens;
+            return now > last ? Math.Min (Burst, tokens + (now - last) * PerSecond) : tokens;
+        }
+
         /// <summary>Seconds until the next token (0 when one is available).</summary>
         public double WaitTime (double now) {
             Refill (now);

@@ -4,6 +4,8 @@
     "references": [
         "SyncVerse",
         "SyncVerse.Chat",
+        "SyncVerse.Editor",
+        "SyncVerse.Chat.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

@@ -1,6 +1,6 @@
 {
   "name": "com.syncverse.chat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "SyncVerse Chat",
   "description": "Text chat for SyncVerse rooms: room lines, channels, whispers, history for late joiners, typing indicators, a moderation hook with an English/Arabic profanity filter, and rate limits. Drop-in uGUI and UI Toolkit panels. Client-only: works with any SyncVerse server.",
   "unity": "2021.3",
@@ -8,7 +8,7 @@
   "changelogUrl": "https://github.com/simple-yet-efficient/syncverse-chat/blob/main/CHANGELOG.md",
   "licensesUrl": "https://github.com/simple-yet-efficient/syncverse-chat/blob/main/LICENSE.md",
   "dependencies": {
-    "com.syncverse.unity": "0.2.0",
+    "com.syncverse.unity": "0.5.1",
     "com.unity.ugui": "1.0.0",
     "com.unity.modules.uielements": "1.0.0"
   },

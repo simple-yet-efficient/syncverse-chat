@@ -54,6 +54,12 @@ chat.Profanity.AddAllowed ("Cockburn");
 A chat created from code (no editor-assigned view) still works: `SyncVerseChat` adds a view and gives it the scene view
 id `FallbackSceneViewId` (65000). Keep that id free in your scenes.
 
+### Editor panels
+
+- **Window > SyncVerse > Chat Setup**: the SyncVerse setup wizard (server, connection test) with the Chat Demo scene.
+- **Window > SyncVerse > Chat Diagnostics**: room and channels, the last messages, typing players and the send rate
+  limit (lines left, refused sends), live in Play Mode, plus a box to send a test line.
+
 ## How it works
 
 | Feature | Mechanism |
