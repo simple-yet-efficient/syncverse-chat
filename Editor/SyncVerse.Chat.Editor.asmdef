@@ -5,7 +5,8 @@
         "SyncVerse",
         "SyncVerse.Chat",
         "SyncVerse.Chat.UGUI",
-        "SyncVerse.Chat.UIToolkit"
+        "SyncVerse.Chat.UIToolkit",
+        "SyncVerse.Editor"
     ],
     "includePlatforms": [
         "Editor"

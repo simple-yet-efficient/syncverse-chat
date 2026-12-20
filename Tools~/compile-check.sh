@@ -62,13 +62,17 @@ build player-webgl "$COMMON;UNITY_WEBGL"
 build player-standalone "$COMMON;UNITY_STANDALONE;UNITY_STANDALONE_LINUX;ENABLE_MONO"
 build editor "$COMMON;UNITY_WEBGL;UNITY_EDITOR;UNITY_EDITOR_LINUX;ENABLE_MONO;UNITY_INCLUDE_TESTS" "${EDITOR[@]}"
 E="$OUT/editor"
+# The panels build on the SDK's editor kit (SyncVerse.Editor grants this package its internals).
+echo "== editor: SyncVerse.Editor (dependency, from $SDK)"
+"${CSC[@]}" -t:library -define:"$COMMON;UNITY_EDITOR" -out:"$E/SyncVerse.Editor.dll" "${BASE[@]}" "${ENGINE[@]}" "${EDITOR[@]}" \
+  -r:"$E/SyncVerse.dll" -r:"$NEWTON" $(cs "$SDK/Editor")
 echo "== editor: SyncVerse.Chat.Editor"
 "${CSC[@]}" -t:library -define:"$COMMON;UNITY_EDITOR" -out:"$E/SyncVerse.Chat.Editor.dll" "${BASE[@]}" "${ENGINE[@]}" "${EDITOR[@]}" \
-  -r:"$E/SyncVerse.dll" -r:"$E/SyncVerse.Chat.dll" -r:"$E/SyncVerse.Chat.UGUI.dll" -r:"$E/SyncVerse.Chat.UIToolkit.dll" -r:"$E/UnityEngine.UI.dll" $(cs Editor)
+  -r:"$E/SyncVerse.dll" -r:"$E/SyncVerse.Chat.dll" -r:"$E/SyncVerse.Chat.UGUI.dll" -r:"$E/SyncVerse.Chat.UIToolkit.dll" -r:"$E/UnityEngine.UI.dll" -r:"$E/SyncVerse.Editor.dll" $(cs Editor)
 if [ ! -f "$NUNIT" ]; then echo "COMPILE OK (tests skipped: no nunit.framework.dll in this image; set NUNIT)"; exit 0; fi
 echo "== editor: SyncVerse.Chat.Tests.Editor"
 "${CSC[@]}" -t:library -define:"$COMMON;UNITY_EDITOR;UNITY_INCLUDE_TESTS" -out:"$E/SyncVerse.Chat.Tests.Editor.dll" "${BASE[@]}" "${ENGINE[@]}" "${EDITOR[@]}" \
-  -r:"$E/SyncVerse.dll" -r:"$E/SyncVerse.Chat.dll" -r:"$NUNIT" $(cs Tests/Editor)
+  -r:"$E/SyncVerse.dll" -r:"$E/SyncVerse.Chat.dll" -r:"$E/SyncVerse.Editor.dll" -r:"$E/SyncVerse.Chat.Editor.dll" -r:"$NUNIT" $(cs Tests/Editor)
 echo "COMPILE OK"
 
 echo "== EditMode tests (outside the editor)"
